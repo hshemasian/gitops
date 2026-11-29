@@ -32,6 +32,6 @@ spec:
     spec:
       containers:
         - name: python-devops-pipeline
-          image: "hillel456/python-devops-pipeline:latest"
+          image: "hillel456/python-devops-pipeline:build-18_2026-10-26_16-58-20"
           ports:
             - containerPort: 5000
