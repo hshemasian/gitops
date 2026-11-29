@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: python-devops-pipeline
+  labels:
+    app: python-devops-pipeline
+spec:
+  selector:
+    app: python-devops-pipeline
+  type: ClusterIP
+  ports:
+    - name: http
+      protocol: TCP
+      port: 5000
+      targetPort: 5000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-devops-pipeline
+  labels:
+    app: python-devops-pipeline
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: python-devops-pipeline
+  template:
+    metadata:
+      labels:
+        app: python-devops-pipeline
+    spec:
+      containers:
+        - name: python-devops-pipeline
+          image: "hillel456/python-devops-pipeline:latest"
+          ports:
+            - containerPort: 5000
