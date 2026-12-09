@@ -46,7 +46,7 @@ spec:
     spec:
       containers:
         - name: python-devops-pipeline
-          image: "hillel456/python-devops-pipeline:build-5_2026-12-09_13-30-53"
+          image: "hillel456/python-devops-pipeline:build-6_2026-12-09_16-23-41"
           envFrom:
             - configMapRef:
                 name: python-devops-pipeline-config
